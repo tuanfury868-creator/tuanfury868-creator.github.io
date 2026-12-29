@@ -36,8 +36,11 @@ jobs:
         if: steps.ghep.outputs.co == '1'
         with:
           path: _site
+     
+      - name: Chờ gói website sẵn sàng
+        if: steps.ghep.outputs.co == '1'
+        run: sleep 30
       - id: dang
         if: steps.ghep.outputs.co == '1'
-      - name: Chờ gói website sẵn sàng
-  run: sleep 30
         uses: actions/deploy-pages@v4
+
